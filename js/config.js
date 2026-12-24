@@ -45,36 +45,46 @@ window.DATE_CONFIG = {
 
   // "A Few Wishes for You" slide shown right after the opening Christmas collage
   christmasWishes: {
-    heading: 'A Few Wishes for You',
+    heading: 'A Few Wishes for You ♡',
     intro:
-      'More than anything, I hope this Christmas brings you all the happiness, love, and beautiful things you deserve. Here are a few wishes I hope come true for you:',
-    listLabel: 'My wishes for you:',
+      "more than anything, baby, i hope this christmas brings you all the happiness, love, and peace na deserve mo. i know this year hasn't been easy for you. ang dami mong pinagdaanan, ang daming tiring days, stressful moments, and times na you probably just wanted to give up. but despite all of that, you still kept going. and i hope you know how proud i am of you.",
+    listLabel: 'my wishes for you:',
     items: [
-      { title: 'Good Health', text: 'May you always stay healthy and strong.' },
       {
-        title: 'Endless Happiness',
-        text: 'May you always find reasons to smile, even on difficult days.'
+        title: 'Good Health',
+        text: 'i hope you always stay healthy, baby. sana mas maalagaan mo rin yung sarili mo and never feel like you have to push yourself too hard just to get things done. you deserve to rest, too.'
       },
       {
-        title: 'Success in Life',
-        text: "May all your hard work lead you to the dreams you've been chasing."
+        title: 'Endless Happiness',
+        text: 'i hope you always have reasons to smile and laugh, even on the simplest days. sana mas marami pang happy moments kaysa sa days na you feel tired or overwhelmed.'
       },
       {
         title: 'Peace of Mind',
-        text: 'May you find comfort and peace in everything you do.'
+        text: "i hope life becomes a little gentler with you. sana mawala na yung mga worries and things that have been weighing you down. and whenever things get too heavy, i hope you remember na you don't have to figure everything out on your own."
       },
       {
-        title: 'More Adventures',
-        text: 'May we create more beautiful memories together.'
+        title: 'Success in Life',
+        text: "i hope all your hard work and sacrifices will eventually pay off. alam ko kung gaano ka nagsisikap, especially with work and school, and i hope you get to achieve all the things you've been working so hard for. i'll always be here cheering for you."
       },
       {
-        title: 'Unconditional Love',
-        text: 'May you always feel loved, appreciated, and valued.'
+        title: 'More Adventures Together',
+        text: 'i hope we get to go on more dates, try different foods, watch more movies, take more photobooth pictures, and discover new places together. i want us to have more memories that we can look back on someday and smile about.'
+      },
+      {
+        title: 'A Love That Feels Safe',
+        text: "i hope you always feel loved, appreciated, and understood. i want you to know that you can always be yourself around me. you don't have to pretend to be okay all the time, and you don't have to be strong every single day. i'll always make room for your feelings."
+      },
+      {
+        title: 'A Happy Ending to 2026',
+        text: "more than anything, baby, i hope you get to end this year with a happy heart. i know you've been through a lot this year, and i know there were days that weren't as easy as you wanted them to be. i wish you could look back on this year and see how far you've come, despite everything. we may not have started this year together, but i'm genuinely happy that i got the chance to end it with you. and hopefully, we'll get to welcome another year together, with more memories and beautiful moments waiting for us."
       }
     ],
-    closingPrefix: "And if there's one wish I could make for myself, ",
-    closingHighlight:
-      "it's to be right beside you as you experience all the beautiful things life has yet to offer.",
+    closingParagraphs: [
+      "and if there's one wish i could make for myself, it's to be right beside you as you experience all the beautiful things life has yet to offer.",
+      "i hope i get to witness more of your achievements, celebrate your little wins, be there during your difficult days, and make more memories with you along the way. i'm really happy that i get to end this year with you, baby. and hopefully, this is just the beginning of many more christmases and new years we'll get to share together. ♡",
+      'you deserve so many good things, baby. i hope life gives you more reasons to smile, more opportunities to grow, and more moments that make you feel genuinely happy.',
+      "merry christmas, babyy. i'm really happy i have you. ♡"
+    ],
     buttonText: 'continue »'
   },
 

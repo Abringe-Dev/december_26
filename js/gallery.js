@@ -311,15 +311,28 @@
       });
     }
 
-    if (closingEl && (wishes.closingPrefix || wishes.closingHighlight)) {
+    if (closingEl) {
       closingEl.innerHTML = '';
-      if (wishes.closingPrefix) {
-        closingEl.appendChild(document.createTextNode(wishes.closingPrefix));
-      }
-      if (wishes.closingHighlight) {
-        const strong = document.createElement('strong');
-        strong.textContent = wishes.closingHighlight;
-        closingEl.appendChild(strong);
+      if (Array.isArray(wishes.closingParagraphs) && wishes.closingParagraphs.length) {
+        wishes.closingParagraphs.forEach((text, idx) => {
+          const p = document.createElement('p');
+          if (idx === wishes.closingParagraphs.length - 1) {
+            p.className = 'xmas-wishes__signoff';
+          }
+          p.textContent = text;
+          closingEl.appendChild(p);
+        });
+      } else if (wishes.closingPrefix || wishes.closingHighlight) {
+        const p = document.createElement('p');
+        if (wishes.closingPrefix) {
+          p.appendChild(document.createTextNode(wishes.closingPrefix));
+        }
+        if (wishes.closingHighlight) {
+          const strong = document.createElement('strong');
+          strong.textContent = wishes.closingHighlight;
+          p.appendChild(strong);
+        }
+        closingEl.appendChild(p);
       }
     }
   }
