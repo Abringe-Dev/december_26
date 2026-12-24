@@ -103,13 +103,61 @@
   }
 }
 
+/* Christmas Tree Ornaments, Twinkling Fairy Lights & Soft Snow */
+@keyframes ornamentSway {
+  0%, 100% {
+    transform: translate(-50%, -50%) rotate(calc(var(--orn-tilt, 0deg) - 2deg));
+  }
+  50% {
+    transform: translate(-50%, -50%) rotate(calc(var(--orn-tilt, 0deg) + 2deg));
+  }
+}
+
+.tree-bulb {
+  animation: bulbTwinkle 2.4s ease-in-out infinite;
+  animation-delay: var(--twinkle-delay, 0s);
+}
+
+@keyframes bulbTwinkle {
+  0%, 100% { opacity: 0.48; }
+  50% { opacity: 1; }
+}
+
+.tree-star {
+  transform-origin: 210px 46px;
+  animation: starGlow 3.2s ease-in-out infinite;
+}
+
+@keyframes starGlow {
+  0%, 100% { opacity: 0.88; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+
+@keyframes snowFall {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.65;
+  }
+  85% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(680px) translateX(var(--snow-drift, 18px));
+    opacity: 0;
+  }
+}
+
 /* Respect Reduced Motion Preferences */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .ambient-hearts {
+  .ambient-hearts,
+  .christmas-snow {
     display: none;
   }
 

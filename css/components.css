@@ -1,6 +1,487 @@
 /* ==========================================================================
-   SCRAPBOOK COMPONENTS — Polaroids, Invitation Stage, Cards, Letter, Lightbox
+   SCRAPBOOK COMPONENTS — Christmas Tree, Polaroids, Invitation, Cards, Letter
    ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   0. OPENING MERRY CHRISTMAS SPLIT-PANEL RIPPED-PAPER COLLAGE
+   -------------------------------------------------------------------------- */
+.xmas-collage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 18px 46px rgba(52, 34, 26, 0.18);
+  border: 1px solid rgba(74, 55, 46, 0.12);
+  min-height: min(78dvh, 620px);
+}
+
+@media (min-width: 820px) {
+  .xmas-collage {
+    grid-template-columns: 1.04fr 0.96fr;
+    min-height: 580px;
+  }
+}
+
+.xmas-collage__left,
+.xmas-collage__right {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.xmas-collage__left {
+  background: var(--color-xmas-olive);
+  color: var(--color-xmas-cream);
+  padding: clamp(2.1rem, 5vw, 3.4rem) clamp(1.4rem, 4.5vw, 2.8rem) clamp(2.4rem, 5vw, 3.2rem);
+}
+
+.xmas-collage__right {
+  background: var(--color-xmas-cranberry);
+  color: var(--color-xmas-cream);
+  padding: clamp(2rem, 4.5vw, 2.8rem) clamp(1.2rem, 3.5vw, 2rem) clamp(1.6rem, 4vw, 2.2rem);
+}
+
+/* Subtle craft-paper speckle over both collage panels */
+.xmas-collage__left::before,
+.xmas-collage__right::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Center Torn White Paper Edge */
+.xmas-collage__tear {
+  position: relative;
+  z-index: 5;
+  pointer-events: none;
+  height: 22px;
+  margin-top: -11px;
+  margin-bottom: -11px;
+  filter: drop-shadow(0 2px 5px rgba(34, 18, 12, 0.22));
+}
+
+.xmas-tear-v {
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+
+.xmas-tear-h {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (min-width: 820px) {
+  .xmas-collage__tear {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 52%;
+    transform: translateX(-50%);
+    width: 26px;
+    height: 100%;
+    margin: 0;
+    filter: drop-shadow(2px 0 6px rgba(34, 18, 12, 0.24));
+  }
+
+  .xmas-tear-v {
+    display: block;
+  }
+
+  .xmas-tear-h {
+    display: none;
+  }
+}
+
+/* Corner Swirls & Paper-Cut Stars */
+.xmas-doodle {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.xmas-doodle--swirl-tr {
+  top: -8px;
+  right: 8%;
+  width: 96px;
+}
+
+.xmas-doodle--swirl-bl {
+  bottom: -10px;
+  left: -8px;
+  width: 98px;
+}
+
+.xmas-doodle--cream-tl {
+  top: 16px;
+  left: 20px;
+  width: 82px;
+}
+
+.xmas-star {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  line-height: 1;
+}
+
+.xmas-star--red {
+  color: #8E2326;
+  opacity: 0.85;
+}
+
+.xmas-star--gold {
+  color: #ECD38A;
+  opacity: 0.9;
+}
+
+.xmas-star--1 { top: 17%; left: 56%; font-size: 1.4rem; transform: rotate(-14deg); }
+.xmas-star--2 { bottom: 26%; right: 10%; font-size: 1.55rem; transform: rotate(12deg); }
+.xmas-star--3 { bottom: 38%; left: 7%; font-size: 1.15rem; transform: rotate(-20deg); }
+.xmas-star--4 { top: 9%; left: 36%; font-size: 1.55rem; transform: rotate(-12deg); }
+.xmas-star--5 { top: 44%; left: 11%; font-size: 1.15rem; transform: rotate(16deg); }
+
+/* Left Panel Content: Title + XOXO Sticker + Letter + Continue */
+.xmas-collage__left-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 390px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.xmas-title {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-xmas);
+  font-weight: 900;
+  font-size: clamp(2.55rem, 7vw, 3.6rem);
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+  color: var(--color-xmas-cream);
+  text-shadow: 0 3px 12px rgba(42, 50, 26, 0.24);
+}
+
+.xmas-title__top {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.xmas-title__bottom {
+  display: block;
+  margin-top: 0.08em;
+}
+
+.xmas-xoxo {
+  display: inline-block;
+  padding: 0.22rem 0.62rem;
+  background: var(--color-xmas-sticker);
+  color: var(--color-xmas-cranberry);
+  font-family: var(--font-sans);
+  font-size: clamp(0.85rem, 2.2vw, 1.05rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  border-radius: 3px;
+  transform: rotate(7deg);
+  box-shadow: 0 3px 8px rgba(42, 32, 24, 0.20);
+  text-shadow: none;
+}
+
+.xmas-letter {
+  width: 100%;
+  margin: 0 0 1.4rem;
+  padding: 1.05rem 1.15rem;
+  border-radius: 12px;
+  background: rgba(48, 58, 30, 0.20);
+  border: 1px dashed rgba(250, 245, 235, 0.28);
+  text-align: left;
+}
+
+.xmas-letter p {
+  margin: 0 0 0.78rem;
+  font-size: clamp(0.92rem, 2.2vw, 0.99rem);
+  line-height: 1.62;
+  color: rgba(250, 245, 235, 0.96);
+}
+
+.xmas-letter p:last-child {
+  margin-bottom: 0;
+}
+
+.xmas-continue-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.45rem 1.35rem;
+  border: none;
+  border-radius: 3px;
+  background: var(--color-xmas-cream);
+  color: var(--color-xmas-cranberry);
+  font-family: var(--font-xmas);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  box-shadow: 0 5px 14px rgba(36, 44, 22, 0.25);
+  transition: transform var(--duration-fast) var(--ease-playful), box-shadow var(--duration-fast) ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.xmas-continue-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 18px rgba(36, 44, 22, 0.32);
+}
+
+.xmas-continue-btn:active {
+  transform: translateY(0);
+}
+
+/* Right Panel: Interactive Tree Stage & 3 Gingham-Framed Photos */
+.christmas-tree-stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 390px;
+  aspect-ratio: 420 / 500;
+  margin: 0 auto;
+}
+
+.christmas-tree-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 14px 24px rgba(42, 8, 12, 0.36));
+}
+
+.tree-ornaments {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+/* Red-and-Cream Gingham Checkered Frame */
+.tree-ornament--gingham {
+  position: absolute;
+  left: var(--orn-x, 50%);
+  top: var(--orn-y, 50%);
+  width: clamp(82px, 24vw, 108px);
+  padding: 8px;
+  border-radius: 3px;
+  border: 1px solid rgba(250, 245, 235, 0.72);
+  background-color: #FAF5EB;
+  background-image:
+    linear-gradient(90deg, rgba(188, 52, 54, 0.56) 50%, transparent 50%),
+    linear-gradient(rgba(188, 52, 54, 0.56) 50%, transparent 50%);
+  background-size: 10px 10px;
+  box-shadow: 0 8px 18px rgba(34, 8, 12, 0.42);
+  transform-origin: 50% 8%;
+  transform: translate(-50%, -50%) rotate(var(--orn-tilt, 0deg));
+  animation: ornamentSway var(--sway-duration, 4.8s) ease-in-out infinite;
+  animation-delay: var(--sway-delay, 0s);
+  transition: box-shadow var(--duration-fast) ease, border-color var(--duration-fast) ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tree-ornament--gingham:hover,
+.tree-ornament--gingham:focus-visible {
+  animation-play-state: paused;
+  border-color: #FFE8A3;
+  box-shadow:
+    0 12px 26px rgba(34, 8, 12, 0.52),
+    0 0 0 3px rgba(255, 232, 163, 0.55);
+  z-index: 10;
+}
+
+.tree-ornament__frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1.05;
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--color-blush-soft);
+  box-shadow: inset 0 0 0 1px rgba(74, 55, 46, 0.14);
+}
+
+.tree-ornament__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.tree-ornament__fallback {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  color: var(--color-rose);
+  background: linear-gradient(145deg, var(--color-blush-soft), var(--color-cream-deep));
+}
+
+.xmas-tree-hint {
+  position: relative;
+  z-index: 2;
+  margin: 0.45rem 0 0;
+  font-size: 0.78rem;
+  color: rgba(250, 245, 235, 0.78);
+}
+
+/* --------------------------------------------------------------------------
+   0B. A FEW WISHES FOR YOU (CRANBERRY CRAFT COLLAGE CARD)
+   -------------------------------------------------------------------------- */
+.xmas-wishes-card {
+  position: relative;
+  background: var(--color-xmas-cranberry);
+  color: var(--color-xmas-cream);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.5rem, 4.5vw, 2.75rem) clamp(1.35rem, 4.5vw, 3rem) clamp(2rem, 5vw, 3rem);
+  overflow: hidden;
+  box-shadow: 0 18px 46px rgba(52, 34, 26, 0.18);
+  border: 1px solid rgba(74, 55, 46, 0.14);
+}
+
+.xmas-wishes-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.xmas-doodle--wishes-cream-tl { top: 10px; left: 10px; width: 78px; }
+.xmas-doodle--wishes-olive-tr { top: -8px; right: 16px; width: 106px; }
+.xmas-doodle--wishes-olive-bl { bottom: -12px; left: -6px; width: 102px; }
+
+.xmas-star--w1 { top: 12%; left: 73%; font-size: 1.5rem; transform: rotate(-14deg); }
+.xmas-star--w2 { top: 50%; right: 27%; font-size: 1.15rem; transform: rotate(15deg); }
+.xmas-star--w3 { bottom: 13%; right: 25%; font-size: 1.45rem; transform: rotate(-10deg); }
+
+.xmas-wishes__top-nav {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 0.9rem;
+}
+
+.xmas-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 36px;
+  padding: 0.3rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(250, 245, 235, 0.32);
+  background: rgba(250, 245, 235, 0.10);
+  color: var(--color-xmas-cream);
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: background-color var(--duration-fast) ease, transform var(--duration-fast) ease;
+}
+
+.xmas-back-link:hover {
+  background: rgba(250, 245, 235, 0.20);
+  transform: translateX(-2px);
+}
+
+.xmas-wishes__grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  align-items: center;
+}
+
+@media (min-width: 820px) {
+  .xmas-wishes__grid {
+    grid-template-columns: 1.38fr 0.72fr;
+    gap: 2rem;
+  }
+}
+
+.xmas-wishes__title {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-xmas);
+  font-weight: 900;
+  font-size: clamp(2.15rem, 6vw, 3.2rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--color-xmas-cream);
+  text-shadow: 0 3px 12px rgba(34, 8, 12, 0.26);
+}
+
+.xmas-wishes__intro {
+  margin: 0 0 1.15rem;
+  font-size: clamp(0.95rem, 2.2vw, 1.03rem);
+  line-height: 1.62;
+  color: rgba(250, 245, 235, 0.94);
+}
+
+.xmas-wishes__label {
+  margin: 0 0 0.5rem;
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--color-xmas-cream);
+}
+
+.xmas-wishes__list {
+  list-style: none;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.xmas-wishes__list li {
+  font-size: clamp(0.92rem, 2.1vw, 0.98rem);
+  line-height: 1.52;
+  color: rgba(250, 245, 235, 0.93);
+}
+
+.xmas-wishes__list strong {
+  color: #FFF9EE;
+  font-weight: 800;
+}
+
+.xmas-wishes__closing {
+  margin: 0;
+  font-size: clamp(0.94rem, 2.1vw, 1.01rem);
+  line-height: 1.58;
+  color: rgba(250, 245, 235, 0.95);
+}
+
+.xmas-wishes__closing strong {
+  color: #FFF9EE;
+  font-weight: 800;
+}
+
+.xmas-wishes__aside {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.xmas-wishes__tree {
+  width: 100%;
+  max-width: 245px;
+  aspect-ratio: 420 / 500;
+}
 
 /* --------------------------------------------------------------------------
    1. HERO SECTION
@@ -318,6 +799,50 @@
 /* --------------------------------------------------------------------------
    4. DESTINATION SELECTION CARDS (MOA, BGC & SM North EDSA)
    -------------------------------------------------------------------------- */
+.destination-note {
+  position: relative;
+  max-width: 620px;
+  margin: 0 auto clamp(1.75rem, 4.5vw, 2.5rem);
+  padding: 1.25rem 1.35rem 1.2rem;
+  background: var(--color-paper);
+  border-radius: var(--radius-md);
+  border: 1px dashed rgba(196, 123, 134, 0.36);
+  box-shadow: var(--shadow-paper);
+  text-align: center;
+}
+
+.destination-note::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 64px;
+  height: 18px;
+  transform: translateX(-50%) rotate(-1.5deg);
+  background: rgba(238, 209, 214, 0.65);
+  pointer-events: none;
+}
+
+.destination-note__label {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-hand);
+  font-size: 1.38rem;
+  line-height: 1.2;
+  color: var(--color-rose-deep);
+}
+
+.destination-note__text {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--color-ink-soft);
+}
+
+.destination-note__text strong {
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
 .destination-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -423,6 +948,18 @@
   padding: 1.15rem 0.45rem 0.1rem;
 }
 
+.destination-card__option-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.destination-card__option-row .destination-card__option {
+  margin-bottom: 0;
+}
+
 .destination-card__option {
   display: inline-block;
   margin-bottom: 0.35rem;
@@ -431,6 +968,18 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-rose);
+}
+
+.destination-card__tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.14rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-blush-soft);
+  border: 1px solid rgba(196, 123, 134, 0.28);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--color-rose-deep);
 }
 
 .destination-card__title {
@@ -446,6 +995,51 @@
   margin: 0;
   font-size: 0.96rem;
   color: var(--color-ink-soft);
+}
+
+/* Optional Place Suggestion Input */
+.destination-suggestion {
+  max-width: 620px;
+  margin: 1.65rem auto 0;
+  padding: 1.15rem 1.25rem;
+  background: var(--color-paper);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-paper);
+  text-align: left;
+}
+
+.destination-suggestion__label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-family: var(--font-hand);
+  font-size: 1.32rem;
+  line-height: 1.25;
+  color: var(--color-ink);
+}
+
+.destination-suggestion__input {
+  width: 100%;
+  padding: 0.72rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--color-border-strong);
+  background: var(--color-cream);
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--color-ink);
+  resize: vertical;
+  transition: border-color var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
+}
+
+.destination-suggestion__input::placeholder {
+  color: var(--color-ink-muted);
+}
+
+.destination-suggestion__input:focus {
+  outline: none;
+  border-color: var(--color-rose);
+  box-shadow: 0 0 0 3px rgba(196, 123, 134, 0.15);
 }
 
 /* Clean Fallback when any destination/activity image fails to load */

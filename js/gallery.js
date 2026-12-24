@@ -200,8 +200,136 @@
     });
   }
 
+  /* ------------------------------------------------------------------------
+     CHRISTMAS COLLAGE LETTER & 3 GINGHAM-FRAMED TREE PHOTOS
+     ------------------------------------------------------------------------ */
+  const TREE_SLOTS = [
+    { x: 67, y: 36, tilt: 3.5, swayDelay: 0.0, swayDuration: 4.8 },
+    { x: 28, y: 54, tilt: -5.5, swayDelay: 0.9, swayDuration: 5.2 },
+    { x: 69, y: 69, tilt: 6.0, swayDelay: 1.6, swayDuration: 4.9 }
+  ];
+
+  function renderChristmasGreeting() {
+    const greeting = window.DATE_CONFIG && window.DATE_CONFIG.christmasGreeting;
+    if (greeting) {
+      const badgeEl = document.getElementById('christmas-badge');
+      const line1El = document.getElementById('christmas-line1');
+      const line2El = document.getElementById('christmas-line2');
+      const letterEl = document.getElementById('christmas-letter');
+      const continueEl = document.getElementById('btn-christmas-continue');
+
+      if (badgeEl && greeting.badge) badgeEl.textContent = greeting.badge;
+      if (line1El && greeting.headingLine1) line1El.textContent = greeting.headingLine1;
+      if (line2El && greeting.headingLine2) line2El.textContent = greeting.headingLine2;
+      if (continueEl && greeting.buttonText) continueEl.textContent = greeting.buttonText;
+
+      if (letterEl && Array.isArray(greeting.letterParagraphs) && greeting.letterParagraphs.length) {
+        letterEl.innerHTML = '';
+        greeting.letterParagraphs.forEach((text) => {
+          const p = document.createElement('p');
+          p.textContent = text;
+          letterEl.appendChild(p);
+        });
+      }
+    }
+
+    const ornamentContainer = document.getElementById('tree-ornaments');
+    if (ornamentContainer && memories.length) {
+      ornamentContainer.innerHTML = '';
+
+      const indices =
+        greeting && Array.isArray(greeting.treePhotoIndices) && greeting.treePhotoIndices.length
+          ? greeting.treePhotoIndices
+          : [0, 1, 2];
+
+      indices.slice(0, TREE_SLOTS.length).forEach((memIdx, slotIdx) => {
+        const memory = memories[memIdx];
+        if (!memory) return;
+        const slot = TREE_SLOTS[slotIdx];
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tree-ornament--gingham';
+        btn.style.setProperty('--orn-x', `${slot.x}%`);
+        btn.style.setProperty('--orn-y', `${slot.y}%`);
+        btn.style.setProperty('--orn-tilt', `${slot.tilt}deg`);
+        btn.style.setProperty('--sway-delay', `${slot.swayDelay}s`);
+        btn.style.setProperty('--sway-duration', `${slot.swayDuration}s`);
+        btn.setAttribute('aria-label', `View tree photo ${slotIdx + 1}: ${memory.caption}`);
+        btn.title = memory.caption;
+
+        const frame = document.createElement('span');
+        frame.className = 'tree-ornament__frame';
+
+        const img = document.createElement('img');
+        img.className = 'tree-ornament__img';
+        img.src = memory.src;
+        img.alt = memory.alt || memory.caption;
+        img.loading = 'eager';
+
+        img.addEventListener('error', function () {
+          frame.innerHTML = '<span class="tree-ornament__fallback" aria-hidden="true">♡</span>';
+        });
+
+        frame.appendChild(img);
+        btn.appendChild(frame);
+
+        btn.addEventListener('click', function () {
+          openLightbox(memIdx, btn);
+        });
+
+        ornamentContainer.appendChild(btn);
+      });
+    }
+  }
+
+  function renderChristmasWishes() {
+    const wishes = window.DATE_CONFIG && window.DATE_CONFIG.christmasWishes;
+    if (!wishes) return;
+
+    const headingEl = document.getElementById('wishes-heading');
+    const introEl = document.getElementById('wishes-intro');
+    const labelEl = document.getElementById('wishes-list-label');
+    const listEl = document.getElementById('wishes-list');
+    const closingEl = document.getElementById('wishes-closing');
+    const continueEl = document.getElementById('btn-wishes-continue');
+
+    if (headingEl && wishes.heading) headingEl.textContent = wishes.heading;
+    if (introEl && wishes.intro) introEl.textContent = wishes.intro;
+    if (labelEl && wishes.listLabel) labelEl.textContent = wishes.listLabel;
+    if (continueEl && wishes.buttonText) continueEl.textContent = wishes.buttonText;
+
+    if (listEl && Array.isArray(wishes.items) && wishes.items.length) {
+      listEl.innerHTML = '';
+      wishes.items.forEach((item) => {
+        const li = document.createElement('li');
+        const strong = document.createElement('strong');
+        strong.textContent = item.title;
+        li.appendChild(strong);
+        li.appendChild(document.createTextNode(` — ${item.text}`));
+        listEl.appendChild(li);
+      });
+    }
+
+    if (closingEl && (wishes.closingPrefix || wishes.closingHighlight)) {
+      closingEl.innerHTML = '';
+      if (wishes.closingPrefix) {
+        closingEl.appendChild(document.createTextNode(wishes.closingPrefix));
+      }
+      if (wishes.closingHighlight) {
+        const strong = document.createElement('strong');
+        strong.textContent = wishes.closingHighlight;
+        closingEl.appendChild(strong);
+      }
+    }
+  }
+
+  window.openMemoryLightbox = openLightbox;
+
   window.initGallery = function () {
     renderGallery();
+    renderChristmasGreeting();
+    renderChristmasWishes();
     initLightboxEvents();
   };
 })();

@@ -5,10 +5,11 @@
 
 (function () {
   const state = {
-    step: 1,
-    maxVisitedStep: 1,
+    step: 0,
+    maxVisitedStep: 0,
     destination: null,
     destinationName: '',
+    destinationSuggestion: '',
     outfitChoice: '',
     outfitSuggestion: '',
     excitedConfirmed: false,
@@ -34,7 +35,10 @@
       subject: 'She said YES! ♡ — December 26, 2026 Date',
       answer: 'YES! ♡',
       date: 'December 26, 2026',
-      destination: state.destinationName || 'Not selected',
+      destination:
+        state.destinationName ||
+        (state.destinationSuggestion ? 'Custom suggestion' : 'Not selected'),
+      destination_suggestion: state.destinationSuggestion || 'None',
       navy_blue_outfit: state.outfitChoice || 'No answer selected',
       outfit_suggestion: state.outfitSuggestion || 'None',
       no_button_attempts: noAttempts,
@@ -102,11 +106,12 @@
 
     updateProgressIndicator();
 
-    // Update itinerary badge whenever entering step 3
-    if (targetStep === 3) {
+    // Update itinerary badge whenever entering step 4
+    if (targetStep === 4) {
       const pill = document.getElementById('itinerary-place-pill');
-      if (pill && state.destinationName) {
-        pill.textContent = `Our day at ${state.destinationName} ♡`;
+      const displayPlace = state.destinationName || state.destinationSuggestion;
+      if (pill && displayPlace) {
+        pill.textContent = `Our day at ${displayPlace} ♡`;
       }
     }
 
@@ -129,6 +134,22 @@
     });
   }
 
+  function initChristmasWelcome() {
+    const continueBtn = document.getElementById('btn-christmas-continue');
+    if (continueBtn) {
+      continueBtn.addEventListener('click', function () {
+        goToStep(1);
+      });
+    }
+
+    const wishesContinueBtn = document.getElementById('btn-wishes-continue');
+    if (wishesContinueBtn) {
+      wishesContinueBtn.addEventListener('click', function () {
+        goToStep(2);
+      });
+    }
+  }
+
   function initInvitationFlow() {
     const yesBtn = document.getElementById('btn-yes');
     if (!yesBtn) return;
@@ -146,7 +167,7 @@
       yesBtn.disabled = true;
       window.setTimeout(function () {
         yesBtn.disabled = false;
-        goToStep(2);
+        goToStep(3);
       }, 820);
     });
   }
@@ -155,8 +176,25 @@
     const cards = document.querySelectorAll('.destination-card');
     const continueBtn = document.getElementById('btn-destination-continue');
     const hintEl = document.getElementById('destination-hint');
+    const suggestionInput = document.getElementById('destination-suggestion-input');
 
     if (!cards.length || !continueBtn) return;
+
+    function updateDestinationUI() {
+      const hasChoice = Boolean(state.destination || state.destinationSuggestion);
+      continueBtn.disabled = !hasChoice;
+
+      if (!hintEl) return;
+      if (state.destinationName && state.destinationSuggestion) {
+        hintEl.textContent = `Selected: ${state.destinationName} + your note ♡`;
+      } else if (state.destinationName) {
+        hintEl.textContent = `Selected: ${state.destinationName} ♡ (You can still switch anytime)`;
+      } else if (state.destinationSuggestion) {
+        hintEl.textContent = `Your suggestion: "${state.destinationSuggestion}" ♡`;
+      } else {
+        hintEl.textContent = 'Tap a destination above or type your own suggestion below.';
+      }
+    }
 
     function selectDestination(card) {
       const destId = card.getAttribute('data-destination');
@@ -171,10 +209,7 @@
         c.setAttribute('aria-checked', String(isChosen));
       });
 
-      continueBtn.disabled = false;
-      if (hintEl) {
-        hintEl.textContent = `Selected: ${destName} ♡ (You can still switch anytime)`;
-      }
+      updateDestinationUI();
     }
 
     cards.forEach(function (card) {
@@ -183,9 +218,19 @@
       });
     });
 
+    if (suggestionInput) {
+      suggestionInput.addEventListener('input', function () {
+        state.destinationSuggestion = suggestionInput.value.trim();
+        updateDestinationUI();
+      });
+    }
+
     continueBtn.addEventListener('click', function () {
-      if (!state.destination) return;
-      goToStep(3);
+      if (suggestionInput) {
+        state.destinationSuggestion = suggestionInput.value.trim();
+      }
+      if (!state.destination && !state.destinationSuggestion) return;
+      goToStep(4);
     });
   }
 
@@ -194,7 +239,7 @@
     if (!continueBtn) return;
 
     continueBtn.addEventListener('click', function () {
-      goToStep(4);
+      goToStep(5);
     });
   }
 
@@ -249,12 +294,13 @@
       }
 
       if (actionsWrap) actionsWrap.hidden = true;
-      if (summaryEl && state.destinationName) {
+      const finalPlace = state.destinationName || state.destinationSuggestion;
+      if (summaryEl && finalPlace) {
         const matchyLine =
           state.outfitChoice.indexOf('Yes') === 0
             ? ' in our Navy Blue matchy outfits'
             : '';
-        summaryEl.textContent = `See you at ${state.destinationName}${matchyLine}, baby. I'll be counting down every second until then.`;
+        summaryEl.textContent = `See you at ${finalPlace}${matchyLine}, baby. I'll be counting down every second until then.`;
       }
       confirmationEl.hidden = false;
     });
@@ -265,7 +311,7 @@
     backButtons.forEach(function (btn) {
       btn.addEventListener('click', function () {
         const target = Number(btn.getAttribute('data-go-step'));
-        if (target >= 1 && target <= 4) {
+        if (target >= 0 && target <= 5) {
           goToStep(target);
         }
       });
@@ -281,6 +327,7 @@
     if (window.initRunawayButton) window.initRunawayButton();
     if (window.initMusicPlayer) window.initMusicPlayer(showToast);
 
+    initChristmasWelcome();
     initInvitationFlow();
     initDestinationSelection();
     initItineraryNavigation();
